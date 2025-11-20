@@ -91,6 +91,32 @@ CREATE TABLE `postulante` (
   `estado civil` varchar(5) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `movies`
+--
+
+CREATE TABLE `movies` (
+  `id` bigint(20) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `year` int(11) DEFAULT NULL,
+  `genre` varchar(100) DEFAULT NULL,
+  `rating` decimal(2,1) DEFAULT NULL,
+  `director` varchar(255) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `movies`
+--
+
+INSERT INTO `movies` (`title`, `year`, `genre`, `rating`, `director`, `description`) VALUES
+('The Matrix', 1999, 'Sci-Fi', 8.7, 'Wachowski Sisters', 'Un hacker descubre la verdad del mundo.'),
+('Interstellar', 2014, 'Sci-Fi', 8.6, 'Christopher Nolan', 'Viaje interestelar para salvar la humanidad.'),
+('Inception', 2010, 'Action', 8.8, 'Christopher Nolan', 'Un ladrón se infiltra en sueños.');
+
 --
 -- Índices para tablas volcadas
 --
@@ -120,6 +146,12 @@ ALTER TABLE `postulante`
   ADD PRIMARY KEY (`id_postulante`);
 
 --
+-- Indices de la tabla `movies`
+--
+ALTER TABLE `movies`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- AUTO_INCREMENT de las tablas volcadas
 --
 
@@ -146,6 +178,12 @@ ALTER TABLE `postulaciones`
 --
 ALTER TABLE `postulante`
   MODIFY `id_postulante` int(3) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `movies`
+--
+ALTER TABLE `movies`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
